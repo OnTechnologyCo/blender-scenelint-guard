@@ -1,0 +1,18 @@
+schema_version = "1.0.0"
+
+id = "scenelint_gameexport_guard"
+version = "1.0.0"
+name = "SceneLint & GameExport Guard"
+tagline = "Preflight QA linter & auto-fixer for Unreal, Unity, Godot, and WebGL exports"
+maintainer = "OnTechnologyCo"
+type = "add-on"
+website = "https://ontechnologyco.github.io/blender-scenelint-guard/"
+
+tags = ["Import-Export", "Mesh", "Game Engine", "3D View"]
+
+blender_version_min = "4.2.0"
+license = ["SPDX:GPL-3.0-or-later"]
+copyright = ["2026 OnTechnologyCo"]
+
+[permissions]
+files = "Export JSON and Markdown preflight audit reports to disk"

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SceneLint &amp; GameExport Guard — Blender 4.2+/5.0 Preflight Linter</title>
+  <meta name="description" content="Audit Blender 3D scenes for Unreal Engine 5, Unity, Godot, and WebGL export issues: negative scale, N-gons, missing UVs, naming, polycount, and non-POT textures." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="badge-row">
+        <span class="badge">Blender 4.2+ / 5.0 Extension</span>
+        <span class="badge badge-green">Zero Dependencies (GPLv3)</span>
+        <span class="badge">UE5 &middot; Unity &middot; Godot &middot; WebGL</span>
+      </div>
+      <h1>SceneLint &amp; GameExport Guard</h1>
+      <p class="subtitle">
+        Catch negative scales, N-gons, missing UV maps, non-POT textures, empty material slots, and triangle-budget overflows before exporting your Blender assets.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/OnTechnologyCo/blender-scenelint-guard/releases/latest" target="_blank" rel="noopener">Download Extension v1.0.0 (.zip)</a>
+        <a class="btn btn-secondary" href="https://github.com/OnTechnologyCo/blender-scenelint-guard" target="_blank" rel="noopener">View Source on GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="toolbar">
+        <label for="targetSelect" class="label-inline">Target Engine Profile:</label>
+        <select id="targetSelect">
+          <option value="UE5">Unreal Engine 5 (100k tris, SM_ prefix)</option>
+          <option value="UNITY">Unity 6 / URP (65,535 tris)</option>
+          <option value="GODOT">Godot 4 glTF 2.0 (65,535 tris)</option>
+          <option value="WEBGL">WebGL / Mobile glTF (25,000 tris)</option>
+        </select>
+        <button id="runBtn" class="btn btn-primary" type="button">Run Preflight Lint</button>
+        <button id="riskyBtn" class="btn btn-secondary" type="button">Load Risky Scene</button>
+        <button id="cleanBtn" class="btn btn-secondary" type="button">Load Clean UE5 Scene</button>
+      </div>
+
+      <div class="panel-grid">
+        <div>
+          <label class="label" for="sceneInput">Scene Snapshot JSON (Objects &amp; Textures)</label>
+          <textarea id="sceneInput" rows="15" spellcheck="false"></textarea>
+        </div>
+        <div>
+          <div class="label">Live Preflight Result (100% Local Browser Engine)</div>
+          <div id="scoreBanner" class="score-banner">Ready</div>
+          <ul id="findingsList" class="findings"></ul>
+          <pre id="reportBox" class="code-box"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-3">
+      <article class="card">
+        <h3>Free Core Extension (GPLv3)</h3>
+        <p>Install directly in Blender 4.2+ / 5.0 via Preferences &gt; Get Extensions &gt; Install from Disk. Includes all 8 checks and safe auto-fix.</p>
+      </article>
+      <article class="card">
+        <h3>Pro Studio Pack ($19 One-Time)</h3>
+        <p>Adds custom studio JSON naming rules, batch collection FBX/glTF presets, and headless CI JSON/CSV export.</p>
+      </article>
+      <article class="card">
+        <h3>More OnTechnologyCo DevTools</h3>
+        <ul class="links-list">
+          <li><a href="https://ontechnologyco.github.io/mcp-shield-guard/" target="_blank" rel="noopener">MCP Shield &amp; Budget Guard</a></li>
+          <li><a href="https://ontechnologyco.github.io/agentloop-cost-calculator/" target="_blank" rel="noopener">AgentLoop FinOps Calculator</a></li>
+          <li><a href="https://ontechnologyco.github.io/ai-act-compliance-gate/" target="_blank" rel="noopener">AI-Act Compliance Gate</a></li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <span>&copy; 2026 OnTechnologyCo &middot; Blender SceneLint &amp; GameExport Guard</span>
+    </div>
+  </footer>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
